@@ -12,7 +12,7 @@ from dotenv import find_dotenv, load_dotenv
 from sqlalchemy import Engine, create_engine
 
 
-def get_engine() -> Engine:
+def get_engine(*, connect_timeout: int | None = None) -> Engine:
     """Вернуть движок SQLAlchemy к базе ПРАЙМ.
 
     Файл .env ищется вверх по дереву от текущей папки, поэтому функция
@@ -28,4 +28,5 @@ def get_engine() -> Engine:
             "которую выдал бот курса по команде /db."
         )
 
-    return create_engine(dsn)
+    connect_args = {} if connect_timeout is None else {"connect_timeout": connect_timeout}
+    return create_engine(dsn, connect_args=connect_args)

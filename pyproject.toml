@@ -4,14 +4,20 @@ version = "0.1.0"
 description = "Система мониторинга подписки ПРАЙМ — учебный проект"
 requires-python = ">=3.12"
 dependencies = [
+    "clickhouse-connect>=0.10",
     "ipykernel>=7.0",
     "jupyterlab>=4.4",
     "matplotlib>=3.10",
     "pandas>=3.0",
     "psycopg[binary]>=3.2",
+    "psutil>=6.0; sys_platform == 'win32'",
     "python-dotenv>=1.0",
+    "requests>=2.32",
     "sqlalchemy>=2.0",
 ]
+
+[project.scripts]
+prime = "prime.hw4.cli:main"
 
 [dependency-groups]
 dev = [
